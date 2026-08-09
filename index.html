@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oseremen Portfolio</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* CLEAN GRAY & WHITE PALETTE */
+            --bg-color: #ffffff;          /* Pure White Base */
+            --header-bg: #f8fafc;        /* Very Light Gray for Header */
+            --card-bg: #ffffff;          /* White Cards */
+            
+            --accent: #2563eb;           /* Professional Blue */
+            --accent-muted: #dbeafe;     /* Soft Blue for tags */
+            
+            --text-main: #0f172a;        /* Near-Black slate */
+            --text-subtitle: #475569;    /* Dark Muted Gray */
+            --text-muted: #64748b;       /* Medium Gray */
+            
+            --border-light: #e2e8f0;     /* Subtle Gray borders */
+            --border-heavy: #cbd5e1;     /* More defined borders on hover */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        /* Header / Hero Section */
+        header {
+            text-align: center;
+            padding: 5rem 1rem 3rem;
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 3rem;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            background: var(--accent-muted);
+            color: var(--accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-subtitle);
+            max-width: 650px;
+            margin: 0 auto 1.25rem;
+            font-weight: 400;
+        }
+
+        /* Live Visitor Counter Badge */
+        .visitor-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-subtitle);
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .visitor-badge i {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: var(--text-subtitle);
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-light);
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background-color: var(--accent-muted);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-main);
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        h2 i {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Tech Stack Pills */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-light);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-subtitle);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--border-heavy);
+            color: var(--text-main);
+        }
+
+        .skill-tag i {
+            color: var(--accent);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            border-color: var(--border-heavy);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+        }
+
+        .project-desc {
+            color: var(--text-subtitle);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            background: var(--header-bg);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            color: var(--text-subtitle);
+            border: 1px solid var(--border-light);
+        }
+
+        .project-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .project-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-light);
+            background-color: var(--header-bg);
+            margin-top: 3rem;
+            border-radius: 12px 12px 0 0;
+        }
+
+        footer i {
+            color: #ef4444;
+            margin: 0 0.2rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            header { padding: 3rem 1rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="profile-badge"><i class="fa-solid fa-cloud"></i> </div>
+        <h1>Oseremen Peter Adomi</h1>
+        <p class="subtitle">Building scalable, secure, and resilient cloud infrastructure using AWS, CloudFront, S3, and Automation.</p>
+        
+        <!-- Live Visitor Count Badge -->
+        <div class="visitor-badge">
+            <i class="fa-solid fa-eye"></i>
+            <span>Visitor Count: <strong id="visitor-count" style="color: var(--text-main);">Loading...</strong></span>
+        </div>
+
+        <div class="social-links">
+            <a href="hhttps://github.com/osigray" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="www.linkedin.com/in/oseremen-adomi" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="mailto:your.email@example.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Skills Section -->
+        <section>
+            <h2><i class="fa-solid fa-layer-group"></i> Technical Toolkit</h2>
+            <div class="skills-grid">
+                <div class="skill-tag"><i class="fa-brands fa-aws"></i> Amazon S3 & CloudFront</div>
+                <div class="skill-tag"><i class="fa-solid fa-shield-halved"></i> Origin Access Control (OAC)</div>
+                <div class="skill-tag"><i class="fa-solid fa-network-wired"></i> AWS Route 53 & DNS</div>
+                <div class="skill-tag"><i class="fa-solid fa-code"></i> HTML5 / CSS3 / JavaScript</div>
+                <div class="skill-tag"><i class="fa-brands fa-git-alt"></i> Git & Version Control</div>
+                <div class="skill-tag"><i class="fa-solid fa-terminal"></i> Linux / Bash Command Line</div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section>
+            <h2><i class="fa-solid fa-diagram-project"></i> Cloud Projects</h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-title">Static Website Hosting on AWS</div>
+                        <p class="project-desc">Architected a highly available, secure portfolio site hosted on Amazon S3 and globally distributed using CloudFront CDN with strict OAC policies.</p>
+                        <div class="project-tags">
+                            <span class="tag">AWS S3</span>
+                            <span class="tag">CloudFront</span>
+                            <span class="tag">OAC</span>
+                            <span class="tag">CDN</span>
+                        </div>
+                    </div>
+                    <a href="#" class="project-link">View Architecture <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-title">Serverless API Integration</div>
+                        <p class="project-desc">Developed a serverless backend service utilizing AWS Lambda and DynamoDB to capture and process real-time visitor analytics.</p>
+                        <div class="project-tags">
+                            <span class="tag">AWS Lambda</span>
+                            <span class="tag">DynamoDB</span>
+                            <span class="tag">API Gateway</span>
+                        </div>
+                    </div>
+                    <a href="#" class="project-link">View Architecture <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-title">Automated CI/CD Pipeline</div>
+                        <p class="project-desc">Configured continuous integration and deployment pipelines using GitHub Actions to automatically sync code pushes to Amazon S3.</p>
+                        <div class="project-tags">
+                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">CI/CD</span>
+                            <span class="tag">AWS CLI</span>
+                        </div>
+                    </div>
+                    <a href="#" class="project-link">View Architecture <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Hosted with <i class="fa-solid fa-heart"></i> on <strong>Amazon S3</strong> & <strong>AWS CloudFront</strong></p>
+    </footer>
+
+    <!-- Serverless Visitor Counter API Fetch Script -->
+    <script>
+        const apiURL = "https://aojoyqx3fh.execute-api.eu-west-2.amazonaws.com/get-count";
+
+        fetch(apiURL)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("visitor-count").innerText = data.count;
+            })
+            .catch(error => {
+                console.error("Error fetching visitor count:", error);
+                document.getElementById("visitor-count").innerText = "Unavailable";
+            });
+    </script>
+
+</body>
+</html>
